@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PowerShell Field Guide</title>
+  <meta name="description" content="Visual PowerShell tips, tricks, commands and techniques from beginner to advanced, with step-through animations and a simulated PowerShell to practise in.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <button id="menu" class="icon-btn" type="button" aria-label="Lessons menu">☰</button>
+    <a class="brand" href="#/"><span class="logo" aria-hidden="true">&gt;_</span> <span class="brand-t">PowerShell Field Guide</span></a>
+    <nav class="top-r">
+      <a href="#/cheatsheet">Cheat sheet</a>
+      <a class="st-link" href="#/fix">Fix-it lab</a>
+      <a class="st-link" href="#/review">Review<i class="due" hidden></i></a>
+      <a class="st-link" href="#/progress">Progress</a>
+      <a href="#/play">Playground</a>
+      <a href="#/lab">Visual Lab</a>
+      <button id="theme" class="chip" type="button">◐ Auto</button>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Lessons">
+      <input id="search" type="search" placeholder="Search everything  ( / )" aria-label="Search lessons and their text" autocomplete="off">
+      <div class="st-rail"><a href="#/fix">Fix-it lab</a><a href="#/review">Review<i class="due" hidden></i></a><a href="#/progress">Progress</a></div>
+      <div class="levels" role="group" aria-label="Level filter">
+        <button type="button" data-level="all">All</button>
+        <button type="button" data-level="b">Beginner</button>
+        <button type="button" data-level="i">Intermediate</button>
+        <button type="button" data-level="a">Advanced</button>
+      </div>
+      <nav id="nav"></nav>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>
+
+  <!-- engine -->
+  <script src="js/core.js"></script>
+  <script src="js/player.js"></script>
+  <!-- visual primitives -->
+  <script src="js/visuals/pipeline.js"></script>
+  <script src="js/visuals/table.js"></script>
+  <script src="js/visuals/flow.js"></script>
+  <script src="js/visuals/timeline.js"></script>
+  <script src="js/visuals/terminal.js"></script>
+  <!-- hands-on: simulated PowerShell engine + sandbox UI -->
+  <script src="js/shell.js"></script>
+  <script src="js/sandbox.js"></script>
+  <script src="js/lab.js"></script>
+  <!-- curriculum + lessons (add one script tag per written lesson, under its track) -->
+  <script src="lessons/manifest.js"></script>
+  <!-- lessons/start/*.js -->
+  <script src="lessons/start/start-ps7-vs-51.js"></script>
+  <script src="lessons/start/start-verb-noun.js"></script>
+  <script src="lessons/start/start-get-help.js"></script>
+  <script src="lessons/start/start-get-command.js"></script>
+  <script src="lessons/start/start-get-member.js"></script>
+  <script src="lessons/start/start-aliases.js"></script>
+  <script src="lessons/start/start-psreadline.js"></script>
+  <script src="lessons/start/start-execution-policy.js"></script>
+  <script src="lessons/start/start-profile.js"></script>
+  <!-- lessons/pipe/*.js -->
+  <script src="lessons/pipe/pipe-objects-not-text.js"></script>
+  <script src="lessons/pipe/pipe-filter-sort-select.js"></script>
+  <script src="lessons/pipe/pipe-filter-left.js"></script>
+  <script src="lessons/pipe/pipe-format-right.js"></script>
+  <script src="lessons/pipe/pipe-calculated-props.js"></script>
+  <script src="lessons/pipe/pipe-group-measure.js"></script>
+  <script src="lessons/pipe/pipe-select-expand.js"></script>
+  <script src="lessons/pipe/pipe-foreach-three-ways.js"></script>
+  <script src="lessons/pipe/pipe-streaming-vs-blocking.js"></script>
+  <script src="lessons/pipe/pipe-compare-object.js"></script>
+  <script src="lessons/pipe/pipe-binding.js"></script>
+  <!-- lessons/fs/*.js -->
+  <script src="lessons/fs/fs-childitem.js"></script>
+  <script src="lessons/fs/fs-content.js"></script>
+  <script src="lessons/fs/fs-paths.js"></script>
+  <script src="lessons/fs/fs-whatif.js"></script>
+  <script src="lessons/fs/fs-providers.js"></script>
+  <script src="lessons/fs/fs-literalpath.js"></script>
+  <script src="lessons/fs/fs-big-files.js"></script>
+  <!-- lessons/lang/*.js -->
+  <script src="lessons/lang/lang-variables.js"></script>
+  <script src="lessons/lang/lang-quotes.js"></script>
+  <script src="lessons/lang/lang-comparison.js"></script>
+  <script src="lessons/lang/lang-arrays-hashtables.js"></script>
+  <script src="lessons/lang/lang-pscustomobject.js"></script>
+  <script src="lessons/lang/lang-null-left.js"></script>
+  <script src="lessons/lang/lang-array-unrolling.js"></script>
+  <script src="lessons/lang/lang-plus-equals.js"></script>
+  <script src="lessons/lang/lang-splatting.js"></script>
+  <script src="lessons/lang/lang-ps7-operators.js"></script>
+  <script src="lessons/lang/lang-here-strings.js"></script>
+  <script src="lessons/lang/lang-regex.js"></script>
+  <!-- lessons/fn/*.js -->
+  <script src="lessons/fn/fn-write-host-output.js"></script>
+  <script src="lessons/fn/fn-functions.js"></script>
+  <script src="lessons/fn/fn-output-trap.js"></script>
+  <script src="lessons/fn/fn-param.js"></script>
+  <script src="lessons/fn/fn-validation.js"></script>
+  <script src="lessons/fn/fn-scope.js"></script>
+  <script src="lessons/fn/fn-comment-help.js"></script>
+  <script src="lessons/fn/fn-advanced.js"></script>
+  <script src="lessons/fn/fn-modules.js"></script>
+  <!-- lessons/err/*.js -->
+  <script src="lessons/err/err-terminating.js"></script>
+  <script src="lessons/err/err-try-catch.js"></script>
+  <script src="lessons/err/err-erroraction-pref.js"></script>
+  <script src="lessons/err/err-get-error.js"></script>
+  <script src="lessons/err/err-strict-mode.js"></script>
+  <script src="lessons/err/err-streams.js"></script>
+  <script src="lessons/err/err-debugging.js"></script>
+  <!-- lessons/data/*.js -->
+  <script src="lessons/data/data-csv.js"></script>
+  <script src="lessons/data/data-strings.js"></script>
+  <script src="lessons/data/data-dates.js"></script>
+  <script src="lessons/data/data-json.js"></script>
+  <script src="lessons/data/data-rest.js"></script>
+  <script src="lessons/data/data-xml.js"></script>
+  <!-- lessons/auto/*.js -->
+  <script src="lessons/auto/auto-measure.js"></script>
+  <script src="lessons/auto/auto-psstyle.js"></script>
+  <script src="lessons/auto/auto-scheduled.js"></script>
+  <script src="lessons/auto/auto-parallel.js"></script>
+  <script src="lessons/auto/auto-jobs.js"></script>
+  <script src="lessons/auto/auto-collections.js"></script>
+  <script src="lessons/auto/auto-remoting.js"></script>
+  <script src="lessons/auto/auto-secrets.js"></script>
+  <!-- Fix-it lab: broken scripts to repair -->
+  <script src="lessons/fixit.js"></script>
+  <script src="js/fixit.js"></script>
+  <!-- learning tools: search, progress, review -->
+  <script src="js/study.js"></script>
+  <!-- app shell (last) -->
+  <script src="js/app.js"></script>
+</body>
+</html>
